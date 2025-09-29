@@ -1,14 +1,23 @@
 import wollok.game.*
 import pepita.*
+import extras.*
 
 program pepitaGame {
 	game.title("Pepita") 	//Valor por defecto "Wollok Game"
 	game.height(10) 		//valor por defecto 5
 	game.width(10) 			//valor por defecto 5
 	game.cellSize(50) 		//valor por defecto 50
-	//search assets in assets folder, for example, for the background
-	//Valor por defecto game.ground("ground.png")
+	game.boardGround("fondo.jpg")
+
+	//Movimiento de Pepita
+
+	keyboard.up().onPressDo({pepita.moverArriba()})
+	keyboard.down().onPressDo({pepita.moverAbajo()})
+	keyboard.left().onPressDo({pepita.moverIzquierda()})
+	keyboard.right().onPressDo({pepita.moverDerecha()})
 	
-	//game.addVisual(pepita)
-	game.start()	
+	game.addVisual(silvestre)
+	game.addVisual(pepita)
+
+	game.start()
 }
