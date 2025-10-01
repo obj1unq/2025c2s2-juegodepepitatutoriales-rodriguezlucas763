@@ -11,10 +11,10 @@ program pepitaGame {
 
 	//Movimiento de Pepita
 
-	keyboard.up().onPressDo({pepita.moverArriba()})
-	keyboard.down().onPressDo({pepita.moverAbajo()})
-	keyboard.left().onPressDo({pepita.moverIzquierda()})
-	keyboard.right().onPressDo({pepita.moverDerecha()})
+	keyboard.up().onPressDo({pepita.mover(arriba)})
+	keyboard.down().onPressDo({pepita.mover(abajo)})
+	keyboard.left().onPressDo({pepita.mover(izquierda)})
+	keyboard.right().onPressDo({pepita.mover(derecha)})
 	
 	game.addVisual(silvestre)
 	game.addVisual(pepita)

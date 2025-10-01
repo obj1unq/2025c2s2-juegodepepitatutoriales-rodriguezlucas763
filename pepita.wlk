@@ -22,21 +22,14 @@ object pepita {
 	method energia() {
 		return energia
 	}
-
-	method moverIzquierda() {
-    	position = position.left(1)
-		self.volar(1)
+	method validarMover(direccion) {
+	  if (energia <= 0) {
+		self.error("No tengo energia")
+	  }
 	}
-	method moverDerecha() {
-		position = position.right(1)
-		self.volar(1)
-	}
-	method moverArriba() {
-    	position = position.up(1)
-		self.volar(1)
-	}
-	method moverAbajo() {
-		position = position.down(1)
+	method mover(direccion){
+		self.validarMover(direccion)
+		position = direccion.nuevaPosicion(self)
 		self.volar(1)
 	}
 
